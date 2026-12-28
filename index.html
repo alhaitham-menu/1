@@ -533,6 +533,26 @@
       padding: 0 6px;
     }
 
+    /* Developer Footer (No visible link styling) */
+    .dev-footer {
+      text-align: center;
+      padding: 20px 16px 36px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      max-width: 1040px;
+      margin: 12px auto 0;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .dev-trigger {
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
     /* Dark Sheet Modal */
     .modal-backdrop {
       position: fixed;
@@ -816,6 +836,11 @@
 
   <main id="menuContainer"></main>
 
+  <footer class="dev-footer">
+    Development by
+    <span class="dev-trigger" role="button" tabindex="0" onclick="openDeveloperIG()" onkeydown="if(event.key==='Enter'||event.key===' ')openDeveloperIG()">Anas</span>
+  </footer>
+
   <div class="cart-bar hidden" id="cartBar" onclick="openCart()">
     <div class="cart-bar-info">
       <span class="cart-count" id="cartCount">0</span>
@@ -1075,6 +1100,11 @@
     let deliveryZone = "army";
     const selectedSizes = {};
     const cart = {};
+
+    function openDeveloperIG() {
+      const igUrl = "https://www.instagram.com/anas.ahmed338/?utm_source=ig_web_button_share_sheet";
+      window.open(igUrl, "_blank", "noopener,noreferrer");
+    }
 
     function init() {
       renderTabs();
