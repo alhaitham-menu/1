@@ -12,7 +12,7 @@
       --bg-main: #0D0E11;
       --bg-elevated: #16181D;
       --bg-card: #1B1E24;
-      --bg-glass: rgba(13, 14, 17, 0.82);
+      --bg-glass: rgba(13, 14, 17, 0.84);
       --gold: #E5B55E;
       --gold-glow: rgba(229, 181, 94, 0.22);
       --gold-soft: rgba(229, 181, 94, 0.12);
@@ -220,9 +220,7 @@
       color: #E8E3D9;
     }
 
-    .stat-pill strong {
-      color: var(--gold);
-    }
+    .stat-pill strong { color: var(--gold); }
 
     /* Search & Category Controls */
     .controls-wrap {
@@ -244,10 +242,7 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-box::placeholder {
-      color: #707786;
-    }
-
+    .search-box::placeholder { color: #707786; }
     .search-box:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 4px var(--gold-glow);
@@ -341,32 +336,18 @@
       gap: 16px;
     }
 
-    /* Premium Item Card */
+    /* Premium Item Card with Image */
     .card {
       position: relative;
       background: linear-gradient(160deg, #1E2129 0%, #171920 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      overflow: hidden;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
       transition: transform 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      opacity: 0.45;
-      transition: opacity 0.2s;
     }
 
     .card:hover {
@@ -374,19 +355,77 @@
       border-color: var(--border-gold);
     }
 
-    .card:hover::after {
-      opacity: 1;
+    .card-media {
+      position: relative;
+      height: 175px;
+      background: #121419;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: radial-gradient(circle at center, rgba(229, 181, 94, 0.14), #13151B 75%);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .img-fallback span.icon { font-size: 2rem; }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(13, 14, 17, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
     }
 
     .card-title {
       font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .card-desc {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       line-height: 1.5;
     }
@@ -428,7 +467,6 @@
       font-size: 1.18rem;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: -0.2px;
     }
 
     .price small {
@@ -438,11 +476,7 @@
       margin-right: 3px;
     }
 
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
 
     .qty-btn {
       width: 34px;
@@ -455,10 +489,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s;
     }
 
-    .qty-btn:active { transform: scale(0.92); }
     .qty-btn.plus { background: var(--gold); color: #0D0E11; }
     .qty-btn.minus { background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--border); }
 
@@ -472,16 +504,28 @@
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(229, 181, 94, 0.22);
-      transition: transform 0.15s;
     }
 
-    .add-btn:active { transform: scale(0.95); }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 900; }
 
-    .qty-val {
-      min-width: 24px;
+    /* Developer Footer (No visible link styling) */
+    .dev-footer {
       text-align: center;
-      font-weight: 900;
+      padding: 20px 16px 36px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      max-width: 1040px;
+      margin: 12px auto 0;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .dev-trigger {
       color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
     }
 
     /* Floating Luxury Cart Bar */
@@ -512,12 +556,7 @@
       pointer-events: none;
     }
 
-    .cart-bar-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-    }
+    .cart-bar-info { display: flex; align-items: center; gap: 10px; font-weight: 800; }
 
     .cart-count {
       background: var(--gold);
@@ -533,31 +572,11 @@
       padding: 0 6px;
     }
 
-    /* Developer Footer (No visible link styling) */
-    .dev-footer {
-      text-align: center;
-      padding: 20px 16px 36px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      max-width: 1040px;
-      margin: 12px auto 0;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-
-    .dev-trigger {
-      color: var(--text-main);
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    /* Dark Sheet Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(6px);
       z-index: 100;
       display: none;
@@ -566,6 +585,12 @@
     }
 
     .modal-backdrop.open { display: flex; }
+
+    .preview-backdrop {
+      align-items: center;
+      padding: 16px;
+      z-index: 120;
+    }
 
     .modal-sheet {
       background: var(--bg-elevated);
@@ -581,6 +606,50 @@
       box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.6);
     }
 
+    .preview-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .preview-img-wrap {
+      position: relative;
+      height: 260px;
+      background: #101216;
+    }
+
+    .preview-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(13, 14, 17, 0.85);
+      color: var(--text-main);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .preview-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .modal-header {
       padding: 18px 22px;
       border-bottom: 1px solid var(--border);
@@ -589,11 +658,7 @@
       justify-content: space-between;
     }
 
-    .modal-header h3 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--gold);
-    }
+    .modal-header h3 { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
 
     .close-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -623,7 +688,7 @@
       border-bottom: 1px dashed var(--border);
     }
 
-    .cart-item-title { font-weight: 800; font-size: 0.95rem; color: var(--text-main); }
+    .cart-item-title { font-weight: 800; font-size: 0.95rem; }
     .cart-item-sub { font-size: 0.82rem; color: var(--text-muted); }
 
     .order-type-toggle {
@@ -645,27 +710,12 @@
       font-size: 0.92rem;
       cursor: pointer;
       color: var(--text-muted);
-      transition: all 0.2s;
     }
 
-    .toggle-btn.active {
-      background: var(--gold);
-      color: #0D0E11;
-    }
+    .toggle-btn.active { background: var(--gold); color: #0D0E11; }
 
-    /* Delivery Zones Selector */
-    .zones-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .zones-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .zones-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 8px; }
+    .zones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
     .zone-card {
       background: var(--bg-main);
@@ -674,22 +724,13 @@
       padding: 11px 8px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .zone-card strong {
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-
-    .zone-card span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
+    .zone-card strong { font-size: 0.88rem; color: var(--text-main); }
+    .zone-card span { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
 
     .zone-card.active {
       background: var(--gold-soft);
@@ -698,21 +739,10 @@
     }
 
     .zone-card.active strong,
-    .zone-card.active span {
-      color: var(--gold);
-    }
+    .zone-card.active span { color: var(--gold); }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #E5E0D5;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.86rem; font-weight: 800; color: #E5E0D5; }
 
     .form-group input,
     .form-group textarea {
@@ -724,11 +754,6 @@
       color: var(--text-main);
       font-size: 0.93rem;
       outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
     }
 
     .delivery-note {
@@ -779,15 +804,9 @@
       font-size: 1.02rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.25);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-weight: 700; }
 
     @media (max-width: 520px) {
       .hero h1 { font-size: 1.55rem; }
@@ -849,6 +868,12 @@
     <div style="font-weight: 900; font-size: 1.08rem; color: var(--gold);" id="cartTotalBar">0 ج.م</div>
   </div>
 
+  <!-- Image Preview Modal -->
+  <div class="modal-backdrop preview-backdrop" id="previewModal" onclick="handlePreviewBackdrop(event)">
+    <div class="preview-card" id="previewContent"></div>
+  </div>
+
+  <!-- Cart Modal -->
   <div class="modal-backdrop" id="cartModal" onclick="handleBackdropClick(event)">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -897,7 +922,7 @@
 
         <div class="form-group" id="addressGroup">
           <label for="customerAddress" id="addressLabel">تفاصيل العنوان داخل الجيش *</label>
-          <input type="text" id="customerAddress" placeholder="رقم العمارة / الدور / الشقة / علامة مميزة" />
+          <input type="text" id="customerAddress" placeholder="رقم العمارة / الدور / الشقة / علامة مميزة داخل الجيش" />
         </div>
 
         <div class="form-group">
@@ -927,6 +952,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "201094317785";
+    const IMAGE_FOLDER = "images";
 
     const DELIVERY_ZONES = {
       army: {
@@ -959,9 +985,10 @@
       {
         id: "sandwiches",
         title: "سندوتشات",
+        icon: "🥪",
         items: [
-          { id: "s1", name: "بطاطس", sizes: [{ label: "وسط", price: 25 }, { label: "كبير", price: 30 }, { label: "ماكسي", price: 35 }, { label: "سوبر", price: 40 }] },
-          { id: "s2", name: "فلافل", sizes: [{ label: "وسط", price: 25 }, { label: "كبير", price: 30 }, { label: "ماكسي", price: 35 }, ] },
+          { id: "s1", name: "بطاطس", sizes: [{ label: "وسط", price: 25 }, { label: "كبير", price: 30 }] },
+          { id: "s2", name: "فلافل", sizes: [{ label: "وسط", price: 25 }, { label: "كبير", price: 30 }] },
           { id: "s3", name: "ميكس فلافل بطاطس", sizes: [{ label: "وسط", price: 30 }, { label: "كبير", price: 35 }] },
           { id: "s4", name: "بطاطس بالبيض", sizes: [{ label: "وسط", price: 45 }, { label: "كبير", price: 50 }] },
           { id: "s5", name: "بطاطس بالجبنة", sizes: [{ label: "وسط", price: 45 }, { label: "كبير", price: 50 }] },
@@ -976,6 +1003,7 @@
       {
         id: "chicken_sandwiches",
         title: "تشيكن ساندويتش",
+        icon: "🍗",
         items: [
           { id: "cs1", name: "سوبر كرانشي", price: 105 },
           { id: "cs2", name: "تشيكن روول", price: 95 },
@@ -990,6 +1018,7 @@
       {
         id: "shawarma",
         title: "تشيكن شاورما",
+        icon: "🌯",
         items: [
           { id: "sh1", name: "شاورما فراخ", sizes: [{ label: "وسط", price: 95 }, { label: "كبير", price: 105 }] },
           { id: "sh2", name: "شاورما بالجبنة", price: 110 },
@@ -1002,6 +1031,7 @@
       {
         id: "meals",
         title: "وجبات",
+        icon: "🍱",
         note: "تقدم مع أرز + بطاطس + ثومية + مخلل + عيش + كاتشب",
         items: [
           { id: "m1", name: "وجبة سوبر كرانشي", desc: "5 قطع صدور فراخ مقرمشة + تركي مدخن + موتزاريلا", price: 215 },
@@ -1021,6 +1051,7 @@
       {
         id: "grilled",
         title: "فراخ مشوية",
+        icon: "🍖",
         note: "تقدم مع أرز + بطاطس + ثومية + مخلل + عيش + كاتشب",
         items: [
           { id: "g1", name: "فرخة كاملة مشوية", price: 390 },
@@ -1032,6 +1063,7 @@
       {
         id: "burger",
         title: "برجر",
+        icon: "🍔",
         items: [
           { id: "b1", name: "برجر لحمة", price: 130 },
           { id: "b2", name: "برجر لحمة بالجبنة", price: 140 },
@@ -1044,6 +1076,7 @@
       {
         id: "crepe",
         title: "الكريب",
+        icon: "🥞",
         items: [
           { id: "cr1", name: "كريب بطاطس", price: 70 },
           { id: "cr2", name: "كريب مكس جبن", price: 85 },
@@ -1070,6 +1103,7 @@
       {
         id: "pasta",
         title: "مكرونات",
+        icon: "🍝",
         items: [
           { id: "p1", name: "مكرونة سادة", price: 80 },
           { id: "p2", name: "مكرونة جبنة موتزاريلا", price: 100 },
@@ -1084,6 +1118,7 @@
       {
         id: "salads",
         title: "سلطات ومقبلات",
+        icon: "🥗",
         items: [
           { id: "sl1", name: "علبة تومية", sizes: [{ label: "صغير", price: 15 }, { label: "وسط", price: 20 }, { label: "كبير", price: 25 }, { label: "عائلي", price: 30 }] },
           { id: "sl2", name: "مسبحة", sizes: [{ label: "وسط", price: 20 }, { label: "كبير", price: 25 }] },
@@ -1104,6 +1139,10 @@
     function openDeveloperIG() {
       const igUrl = "https://www.instagram.com/anas.ahmed338/?utm_source=ig_web_button_share_sheet";
       window.open(igUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function getImageSrc(itemId) {
+      return `${IMAGE_FOLDER}/${itemId}.jpg`;
     }
 
     function init() {
@@ -1135,6 +1174,9 @@
     function selectSize(itemId, index) {
       selectedSizes[itemId] = index;
       renderMenu();
+      if (document.getElementById("previewModal").classList.contains("open")) {
+        openPreview(itemId);
+      }
     }
 
     function getCartKey(item, sizeObj) {
@@ -1151,6 +1193,75 @@
       }
       renderMenu();
       updateCartUI();
+      if (document.getElementById("previewModal").classList.contains("open")) {
+        openPreview(itemId);
+      }
+    }
+
+    function findItemById(itemId) {
+      for (const cat of menuData) {
+        const found = cat.items.find(i => i.id === itemId);
+        if (found) return { cat, item: found };
+      }
+      return null;
+    }
+
+    function renderFallbackHTML(icon, id) {
+      return `<div class='img-fallback'><span class='icon'>${icon}</span><span>ارفع ${id}.jpg داخل images/</span></div>`;
+    }
+
+    function openPreview(itemId) {
+      const res = findItemById(itemId);
+      if (!res) return;
+      const { cat, item } = res;
+
+      const hasSizes = Array.isArray(item.sizes);
+      const sIndex = hasSizes ? (selectedSizes[item.id] ?? 0) : null;
+      const currentSize = hasSizes ? item.sizes[sIndex] : null;
+      const currentPrice = hasSizes ? currentSize.price : item.price;
+      const currentLabel = hasSizes ? currentSize.label : "";
+      const key = getCartKey(item, currentSize);
+      const qty = cart[key] ? cart[key].qty : 0;
+
+      const content = document.getElementById("previewContent");
+      content.innerHTML = `
+        <div class="preview-img-wrap">
+          <img src="${getImageSrc(item.id)}" alt="${item.name}" onerror="this.parentElement.innerHTML = \`${renderFallbackHTML(cat.icon, item.id)}\`" />
+          <button class="preview-close" onclick="closePreview()" aria-label="إغلاق">×</button>
+        </div>
+        <div class="preview-body">
+          <div class="card-title" style="font-size:1.25rem;">${item.name}</div>
+          ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ""}
+          ${hasSizes ? `
+            <div class="sizes-row">
+              ${item.sizes.map((s, idx) => `
+                <button type="button" class="size-pill ${idx === sIndex ? 'active' : ''}" onclick="selectSize('${item.id}', ${idx})">${s.label}</button>
+              `).join("")}
+            </div>
+          ` : ""}
+          <div class="card-footer">
+            <div class="price">${currentPrice}<small>ج.م</small></div>
+            <div class="qty-control">
+              ${qty > 0 ? `
+                <button class="qty-btn minus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, -1)">-</button>
+                <span class="qty-val">${qty}</span>
+                <button class="qty-btn plus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+</button>
+              ` : `
+                <button class="add-btn" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+ إضافة للسلة</button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+    }
+
+    function handlePreviewBackdrop(e) {
+      if (e.target.id === "previewModal") closePreview();
     }
 
     function renderMenu() {
@@ -1190,29 +1301,35 @@
 
           html += `
             <div class="card">
-              <div>
-                <div class="card-title">${item.name}</div>
-                ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ""}
-                ${hasSizes ? `
-                  <div class="sizes-row">
-                    ${item.sizes.map((s, idx) => `
-                      <button type="button" class="size-pill ${idx === sIndex ? 'active' : ''}" onclick="selectSize('${item.id}', ${idx})">
-                        ${s.label}
-                      </button>
-                    `).join("")}
-                  </div>
-                ` : ""}
+              <div class="card-media" onclick="openPreview('${item.id}')">
+                <img src="${getImageSrc(item.id)}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML = \`${renderFallbackHTML(cat.icon, item.id)}\`" />
+                <span class="zoom-badge">🔍 عرض الصورة</span>
               </div>
-              <div class="card-footer">
-                <div class="price">${currentPrice}<small>ج.م</small></div>
-                <div class="qty-control">
-                  ${qty > 0 ? `
-                    <button class="qty-btn minus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, -1)">-</button>
-                    <span class="qty-val">${qty}</span>
-                    <button class="qty-btn plus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+</button>
-                  ` : `
-                    <button class="add-btn" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+ إضافة</button>
-                  `}
+              <div class="card-body">
+                <div>
+                  <div class="card-title">${item.name}</div>
+                  ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ""}
+                  ${hasSizes ? `
+                    <div class="sizes-row">
+                      ${item.sizes.map((s, idx) => `
+                        <button type="button" class="size-pill ${idx === sIndex ? 'active' : ''}" onclick="selectSize('${item.id}', ${idx})">
+                          ${s.label}
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="card-footer">
+                  <div class="price">${currentPrice}<small>ج.م</small></div>
+                  <div class="qty-control">
+                    ${qty > 0 ? `
+                      <button class="qty-btn minus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, -1)">-</button>
+                      <span class="qty-val">${qty}</span>
+                      <button class="qty-btn plus" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+</button>
+                    ` : `
+                      <button class="add-btn" onclick="updateQty('${item.id}', '${currentLabel}', '${item.name}', ${currentPrice}, 1)">+ إضافة</button>
+                    `}
+                  </div>
                 </div>
               </div>
             </div>
